@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Print Card - SAKALA Hub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Member Card Ready</h1>
+    <p class="subtitle">Print this card on card stock (CR80 format: 85.6mm x 53.98mm)</p>
+</div>
+
+<!-- Printable Card -->
+<div class="card-print-area" id="printArea">
+    <div class="sakala-card">
+        <!-- Card Front -->
+        <div class="card-front">
+            <div class="card-header-bar">
+                <div class="card-brand">SAKALA</div>
+                <div class="card-type">COOPERATIVE MEMBER</div>
+            </div>
+            <div class="card-body-content">
+                <div class="card-photo-area">
+                    {% if member.photo_path %}
+                    <img src="/{{ member.photo_path }}" alt="Member photo" class="card-photo">
+                    {% else %}
+                    <div class="card-photo-placeholder">No Photo</div>
+                    {% endif %}
+                </div>
+                <div class="card-info">
+                    <div class="card-name">{{ member.first_name }} {{ member.last_name }}</div>
+                    <div class="card-id">{{ member.sakala_id }}</div>
+                    <div class="card-date">Member since {{ member.enrolled_date[:10] }}</div>
+                </div>
+                <div class="card-qr" id="cardQR"></div>
+            </div>
+            <div class="card-footer-bar">
+                <span>Library</span>
+                <span>Payment</span>
+                <span>Wallet</span>
+                <span>ID</span>
+                <span>Membership</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="form-actions" style="margin-top: 2rem;">
+    <button onclick="window.print()" class="btn btn-primary btn-large">Print Card</button>
+    <a href="{{ url_for('member_profile', sakala_id=member.sakala_id) }}" class="btn btn-secondary">View Profile</a>
+    <a href="{{ url_for('enroll_form') }}" class="btn btn-secondary">Enroll Another</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='qr.min.js') }}"></script>
+<script>
+    // Generate QR code with member data
+    var qrData = JSON.stringify({
+        id: "{{ member.sakala_id }}",
+        name: "{{ member.first_name }} {{ member.last_name }}",
+        api: "/api/member/{{ member.sakala_id }}"
+    });
+    new QRCode(document.getElementById("cardQR"), {
+        text: qrData,
+        width: 80,
+        height: 80,
+        colorDark: "#1a2332",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+    });
+</script>
+{% endblock %}

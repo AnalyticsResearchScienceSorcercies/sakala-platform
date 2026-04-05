@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Library - SAKALA Hub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Library Catalog</h1>
+    <p class="subtitle">SAKALA Community Library - Cite Soleil</p>
+</div>
+
+<!-- Search & Filter -->
+<div class="toolbar">
+    <form method="GET" action="{{ url_for('library') }}" class="search-form">
+        <input type="text" name="q" value="{{ query }}"
+               placeholder="Search by title or author..." class="search-input">
+        <select name="status" class="filter-select">
+            <option value="">All Status</option>
+            <option value="available" {% if status_filter == 'available' %}selected{% endif %}>Available</option>
+            <option value="checked_out" {% if status_filter == 'checked_out' %}selected{% endif %}>Checked Out</option>
+        </select>
+        <select name="lang" class="filter-select">
+            <option value="">All Languages</option>
+            <option value="KR" {% if lang_filter == 'KR' %}selected{% endif %}>Kreyol</option>
+            <option value="FR" {% if lang_filter == 'FR' %}selected{% endif %}>French</option>
+            <option value="EN" {% if lang_filter == 'EN' %}selected{% endif %}>English</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+    <a href="{{ url_for('library_add_form') }}" class="btn btn-primary">+ Add Book</a>
+</div>
+
+<!-- Checkout / Return Forms (collapsible) -->
+<div class="section checkout-section">
+    <div class="form-row">
+        <!-- Checkout -->
+        <form method="POST" action="{{ url_for('library_checkout') }}" class="inline-form">
+            <h3>Check Out Book</h3>
+            <input type="text" name="member_id" placeholder="SAKALA ID (SAK-XXXXX-XXXX)" required class="input-medium">
+            <input type="number" name="book_id" placeholder="Book #" required class="input-small">
+            <button type="submit" class="btn btn-primary">Checkout</button>
+        </form>
+        <!-- Return -->
+        <form method="POST" action="{{ url_for('library_return') }}" class="inline-form">
+            <h3>Return Book</h3>
+            <input type="text" name="member_id" placeholder="SAKALA ID (SAK-XXXXX-XXXX)" required class="input-medium">
+            <input type="number" name="book_id" placeholder="Book #" required class="input-small">
+            <button type="submit" class="btn btn-secondary">Return</button>
+        </form>
+    </div>
+</div>
+
+<!-- Book List -->
+{% if books %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Language</th>
+            <th>Category</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td class="mono">{{ book.id }}</td>
+            <td><strong>{{ book.title }}</strong></td>
+            <td>{{ book.author }}</td>
+            <td>
+                {% if book.language == 'KR' %}Kreyol
+                {% elif book.language == 'FR' %}French
+                {% else %}English{% endif %}
+            </td>
+            <td>{{ book.category }}</td>
+            <td>
+                {% if book.status == 'available' %}
+                <span class="badge badge-green">Available</span>
+                {% elif book.status == 'checked_out' %}
+                <span class="badge badge-gold">Checked Out</span>
+                {% else %}
+                <span class="badge badge-red">{{ book.status }}</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No books in the catalog. <a href="{{ url_for('library_add_form') }}">Add your first book</a> or run <code>python seed_library.py</code>.</p>
+{% endif %}
+{% endblock %}

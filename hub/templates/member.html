@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ member.first_name }} {{ member.last_name }} - SAKALA Hub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ member.first_name }} {{ member.last_name }}</h1>
+    <p class="subtitle">{{ member.sakala_id }}</p>
+</div>
+
+<div class="profile-grid">
+    <!-- Left: Info -->
+    <div class="profile-info">
+        <div class="profile-photo-large">
+            {% if member.photo_path %}
+            <img src="/{{ member.photo_path }}" alt="Member photo">
+            {% else %}
+            <div class="photo-placeholder-large">{{ member.first_name[0] }}{{ member.last_name[0] }}</div>
+            {% endif %}
+        </div>
+
+        <table class="info-table">
+            <tr><th>SAKALA ID</th><td>{{ member.sakala_id }}</td></tr>
+            <tr><th>Status</th><td>
+                <span class="badge {% if member.card_status == 'active' %}badge-green{% elif member.card_status == 'suspended' %}badge-gold{% else %}badge-red{% endif %}">
+                    {{ member.card_status|upper }}
+                </span>
+            </td></tr>
+            <tr><th>Date of Birth</th><td>{{ member.dob or 'Not provided' }}</td></tr>
+            <tr><th>Address</th><td>{{ member.address or 'Not provided' }}</td></tr>
+            <tr><th>Phone</th><td>{{ member.phone or 'Not provided' }}</td></tr>
+            <tr><th>Enrolled</th><td>{{ member.enrolled_date[:10] }}</td></tr>
+            <tr><th>Wallet</th><td>{{ member.wallet_address or 'Not assigned' }}</td></tr>
+            <tr><th>Balance</th><td class="balance-placeholder">---.-- HTG (coming soon)</td></tr>
+        </table>
+
+        <div class="profile-actions">
+            <a href="{{ url_for('member_profile', sakala_id=member.sakala_id) }}" onclick="window.print(); return false;" class="btn btn-secondary">Print Card</a>
+        </div>
+    </div>
+
+    <!-- Right: Checkout History -->
+    <div class="profile-history">
+        <h2>Library Checkout History</h2>
+        {% if checkouts %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Author</th>
+                    <th>Checked Out</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in checkouts %}
+                <tr>
+                    <td>{{ c.title }}</td>
+                    <td>{{ c.author }}</td>
+                    <td>{{ c.checkout_date[:10] }}</td>
+                    <td>{{ c.due_date[:10] }}</td>
+                    <td>
+                        {% if c.return_date %}
+                        <span class="badge badge-green">Returned {{ c.return_date[:10] }}</span>
+                        {% else %}
+                        <span class="badge badge-gold">Checked Out</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-state">No books checked out yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

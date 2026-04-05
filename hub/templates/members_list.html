@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Members - SAKALA Hub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Members</h1>
+    <p class="subtitle">All registered SAKALA members</p>
+</div>
+
+<div class="toolbar">
+    <form method="GET" action="{{ url_for('members_list') }}" class="search-form">
+        <input type="text" name="q" value="{{ query }}"
+               placeholder="Search by name or SAKALA ID..." class="search-input">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+    <a href="{{ url_for('enroll_form') }}" class="btn btn-primary">+ Enroll New</a>
+</div>
+
+{% if members %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>SAKALA ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Enrolled</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in members %}
+        <tr>
+            <td class="mono">{{ m.sakala_id }}</td>
+            <td>{{ m.first_name }} {{ m.last_name }}</td>
+            <td>{{ m.phone or '-' }}</td>
+            <td>
+                <span class="badge {% if m.card_status == 'active' %}badge-green{% else %}badge-gold{% endif %}">
+                    {{ m.card_status }}
+                </span>
+            </td>
+            <td>{{ m.enrolled_date[:10] }}</td>
+            <td><a href="{{ url_for('member_profile', sakala_id=m.sakala_id) }}" class="btn btn-small">View</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No members found. {% if query %}Try a different search.{% else %}Start by enrolling your first member.{% endif %}</p>
+{% endif %}
+{% endblock %}

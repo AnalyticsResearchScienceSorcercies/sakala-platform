@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Register Merchant - SAKALA Hub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Register Merchant</h1>
+    <p class="subtitle">Add a new business to the SAKALA merchant network</p>
+</div>
+
+<form method="POST" action="{{ url_for('merchant_register') }}" class="form-container form-narrow">
+    <div class="form-group">
+        <label for="business_name">Business Name *</label>
+        <input type="text" id="business_name" name="business_name" required
+               placeholder="Non biznis la" autocomplete="off">
+    </div>
+    <div class="form-group">
+        <label for="owner_name">Owner Name *</label>
+        <input type="text" id="owner_name" name="owner_name" required
+               placeholder="Non met la" autocomplete="off">
+    </div>
+    <div class="form-group">
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address"
+               placeholder="Adres biznis la" autocomplete="off">
+    </div>
+    <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone"
+               placeholder="+509 XXXX XXXX" autocomplete="off">
+    </div>
+    <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            <option value="food">Food / Manje</option>
+            <option value="transport">Transport / Transpotasyon</option>
+            <option value="pharmacy">Pharmacy / Famasi</option>
+            <option value="market">Market / Mache</option>
+            <option value="services">Services / Sevis</option>
+            <option value="other">Other / Lot</option>
+        </select>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-large">Register Merchant</button>
+        <a href="{{ url_for('merchants') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

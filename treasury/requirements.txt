@@ -1,0 +1,7 @@
+# SAKALA Community Wealth Fund - Treasury Infrastructure
+# Install: pip install -r requirements.txt
+
+web3>=6.15.0          # Ethereum interaction (Base is EVM-compatible)
+eth-account>=0.11.0   # Account/key management
+eth-abi>=5.0.0        # ABI encoding for Safe setup
+requests>=2.31.0      # HTTP requests (RPC fallback, API calls)

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Merchants - SAKALA Hub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Merchant Registry</h1>
+    <p class="subtitle">SAKALA network merchants and service providers</p>
+</div>
+
+<div class="toolbar">
+    <div></div>
+    <a href="{{ url_for('merchant_register_form') }}" class="btn btn-primary">+ Register Merchant</a>
+</div>
+
+{% if merchants %}
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Business Name</th>
+            <th>Owner</th>
+            <th>Category</th>
+            <th>Phone</th>
+            <th>NFC Reader</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in merchants %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td><strong>{{ m.business_name }}</strong></td>
+            <td>{{ m.owner_name }}</td>
+            <td>{{ m.category }}</td>
+            <td>{{ m.phone or '-' }}</td>
+            <td>{% if m.nfc_reader_issued %}Yes{% else %}No{% endif %}</td>
+            <td>
+                {% if m.status == 'active' %}
+                <span class="badge badge-green">Active</span>
+                {% elif m.status == 'pending' %}
+                <span class="badge badge-gold">Pending</span>
+                {% else %}
+                <span class="badge badge-red">{{ m.status }}</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty-state">No merchants registered yet. <a href="{{ url_for('merchant_register_form') }}">Register the first one</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - SAKALA Hub{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Dashboard</h1>
+    <p class="subtitle">SAKALA Site 0 Operations Overview</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_members }}</div>
+        <div class="stat-label">Total Members</div>
+        <div class="stat-detail">{{ stats.active_cards }} active cards</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.total_books }}</div>
+        <div class="stat-label">Library Books</div>
+        <div class="stat-detail">{{ stats.books_out }} checked out</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.merchants }}</div>
+        <div class="stat-label">Merchants</div>
+        <div class="stat-detail">Registered partners</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ stats.transactions }}</div>
+        <div class="stat-label">Transactions</div>
+        <div class="stat-detail">Total processed</div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="section">
+    <h2>Quick Actions</h2>
+    <div class="action-grid">
+        <a href="{{ url_for('enroll_form') }}" class="action-btn">
+            <span class="action-icon">&#10010;</span>
+            <span>Enroll New Member</span>
+        </a>
+        <a href="{{ url_for('library') }}" class="action-btn">
+            <span class="action-icon">&#9733;</span>
+            <span>Library Checkout</span>
+        </a>
+        <a href="{{ url_for('library_add_form') }}" class="action-btn">
+            <span class="action-icon">&#9998;</span>
+            <span>Add Book</span>
+        </a>
+        <a href="{{ url_for('merchant_register_form') }}" class="action-btn">
+            <span class="action-icon">&#9830;</span>
+            <span>Register Merchant</span>
+        </a>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="section">
+    <h2>Recent Library Activity</h2>
+    {% if recent %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Member</th>
+                <th>Book</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in recent %}
+            <tr>
+                <td>{{ row.checkout_date[:10] }}</td>
+                <td>{{ row.first_name }} {{ row.last_name }}</td>
+                <td>{{ row.title }}</td>
+                <td>
+                    {% if row.return_date %}
+                    <span class="badge badge-green">Returned</span>
+                    {% else %}
+                    <span class="badge badge-gold">Checked Out</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">No library activity yet. Start by enrolling members and adding books.</p>
+    {% endif %}
+</div>
+{% endblock %}

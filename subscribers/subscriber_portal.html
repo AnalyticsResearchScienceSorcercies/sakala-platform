@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bwat Rekolt — The SAKALA Harvest Box</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --navy: #0B1D3A;
+    --navy-light: #132D56;
+    --green: #2D8B4E;
+    --green-light: #3AAF63;
+    --green-pale: #E8F5EE;
+    --gold: #D4A843;
+    --gold-light: #F0D98C;
+    --cream: #FDF8F0;
+    --white: #FFFFFF;
+    --gray-100: #F5F5F5;
+    --gray-200: #E8E8E8;
+    --gray-400: #999;
+    --gray-600: #555;
+    --gray-800: #222;
+    --red: #C0392B;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
+    --max-width: 1100px;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(11, 29, 58, 0.08);
+    --shadow-lg: 0 8px 40px rgba(11, 29, 58, 0.12);
+}
+
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--font-sans);
+    color: var(--gray-800);
+    background: var(--cream);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+/* ── Hero ─────────────────────────────────────────────────────── */
+.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 80px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 140%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(45, 139, 78, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(212, 168, 67, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(212, 168, 67, 0.2);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 168, 67, 0.3);
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 32px;
+    font-weight: 300;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.hero-stat {
+    text-align: center;
+}
+
+.hero-stat .num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+    display: block;
+}
+
+.hero-stat .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.6);
+}
+
+.cta-btn {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 16px 40px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.cta-btn:hover {
+    background: var(--green-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(45, 139, 78, 0.4);
+    text-decoration: none;
+}
+
+.cta-btn-outline {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    margin-left: 12px;
+}
+
+.cta-btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--white);
+}
+
+/* ── Section Styles ───────────────────────────────────────────── */
+section { padding: 60px 0; }
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--gray-600);
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+/* ── How It Works ─────────────────────────────────────────────── */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.step-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--green);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 20px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+}
+
+.step-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.step-card p {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    line-height: 1.5;
+}
+
+/* ── Split Visualization ──────────────────────────────────────── */
+.split-section { background: var(--white); }
+
+.split-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.split-bar-wrap {
+    margin-bottom: 20px;
+}
+
+.split-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.split-bar-label .amount {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.split-bar {
+    height: 32px;
+    border-radius: 6px;
+    background: var(--gray-200);
+    overflow: hidden;
+    position: relative;
+}
+
+.split-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 0;
+}
+
+.split-bar-fill.youth   { background: var(--green); }
+.split-bar-fill.coop    { background: var(--gold); }
+.split-bar-fill.box     { background: var(--navy); }
+.split-bar-fill.equity  { background: #8B5CF6; }
+
+.split-total {
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.split-total-label {
+    text-align: center;
+    color: var(--gray-600);
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+
+/* ── Subscribe Form ───────────────────────────────────────────── */
+.form-section {
+    background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+}
+
+.form-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 40px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group.full { grid-column: 1 / -1; }
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: var(--font-sans);
+    color: var(--gray-800);
+    transition: border-color 0.2s;
+    background: var(--white);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(45, 139, 78, 0.1);
+}
+
+.form-group input::placeholder { color: var(--gray-400); }
+
+.form-note {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 4px;
+}
+
+.form-submit {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.form-submit .cta-btn {
+    width: 100%;
+    font-size: 17px;
+    padding: 16px;
+}
+
+.form-price {
+    text-align: center;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--green-pale);
+    border-radius: 8px;
+}
+
+.form-price .price {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--green);
+}
+
+.form-price .freq {
+    color: var(--gray-600);
+    font-size: 14px;
+}
+
+/* ── Dashboard ────────────────────────────────────────────────── */
+.dashboard-section { background: var(--gray-100); }
+
+.dashboard-login {
+    max-width: 440px;
+    margin: 0 auto 32px;
+    display: flex;
+    gap: 12px;
+}
+
+.dashboard-login input {
+    flex: 1;
+    padding: 12px 14px;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: var(--font-sans);
+}
+
+.dashboard-login button {
+    padding: 12px 24px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.dashboard-login button:hover { background: var(--navy-light); }
+
+.dashboard-panel {
+    display: none;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.dashboard-panel.visible { display: block; }
+
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.dash-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.dash-card .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+}
+
+.dash-card .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.dash-card .value.green { color: var(--green); }
+.dash-card .value.gold { color: var(--gold); }
+
+.dash-sponsor {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.sponsor-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--green-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.sponsor-info h4 {
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+.sponsor-info p {
+    font-size: 14px;
+    color: var(--gray-600);
+    margin-bottom: 2px;
+}
+
+.dash-nextbox {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.dash-nextbox h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.product-list {
+    list-style: none;
+}
+
+.product-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.product-list li:last-child { border-bottom: none; }
+
+.product-list .origin {
+    color: var(--gray-400);
+    font-size: 12px;
+}
+
+/* ── Footer ───────────────────────────────────────────────────── */
+.footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.6);
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer a { color: var(--gold); }
+
+.footer-brand {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .hero { padding: 60px 20px 40px; }
+    .hero-stats { gap: 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-card { padding: 24px; }
+    .dash-sponsor { flex-direction: column; text-align: center; }
+    .dashboard-login { flex-direction: column; }
+    .cta-btn-outline { margin-left: 0; margin-top: 12px; }
+    .hero-buttons { display: flex; flex-direction: column; align-items: center; gap: 0; }
+}
+
+/* ── Animations ───────────────────────────────────────────────── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.animate-in:nth-child(2) { animation-delay: 0.1s; }
+.animate-in:nth-child(3) { animation-delay: 0.2s; }
+.animate-in:nth-child(4) { animation-delay: 0.3s; }
+
+/* ── Status badges ────────────────────────────────────────────── */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-active { background: var(--green-pale); color: var(--green); }
+.badge-paused { background: #FEF3C7; color: #D97706; }
+.badge-cancelled { background: #FEE2E2; color: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════════════════ -->
+<header class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">SAKALA Cooperative</div>
+        <h1><em>Bwat Rekolt</em><br>The Harvest Box</h1>
+        <p class="hero-subtitle">
+            A quarterly subscription box grown by Haitian youth,
+            delivered to your door, building cooperative wealth from seed to table.
+        </p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="num">10</span>
+                <span class="label">Active Farms</span>
+            </div>
+            <div class="hero-stat">
+                <span class="num">160</span>
+                <span class="label">Youth Growers</span>
+            </div>
+            <div class="hero-stat">
+                <span class="num">7</span>
+                <span class="label">Departments</span>
+            </div>
+            <div class="hero-stat">
+                <span class="num">$90</span>
+                <span class="label">Per Quarter</span>
+            </div>
+        </div>
+        <div class="hero-buttons">
+            <a href="#subscribe" class="cta-btn">Subscribe Now</a>
+            <a href="#dashboard" class="cta-btn cta-btn-outline">My Dashboard</a>
+        </div>
+    </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HOW IT WORKS
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Four steps. No middlemen. Every dollar traceable.</p>
+        <div class="steps-grid">
+            <div class="step-card animate-in">
+                <div class="step-num">1</div>
+                <h3>Subscribe</h3>
+                <p>Choose your $90/quarter Harvest Box. Pick your franchise site. Get matched with a youth grower.</p>
+            </div>
+            <div class="step-card animate-in">
+                <div class="step-num">2</div>
+                <h3>We Split</h3>
+                <p>70% goes directly to youth wages. 15% to cooperative fund. 15% to box fulfillment. 5% accrues as your micro-equity.</p>
+            </div>
+            <div class="step-card animate-in">
+                <div class="step-num">3</div>
+                <h3>Youth Grow</h3>
+                <p>Your named youth sponsor cultivates moringa, cacao, coffee, and heritage crops at their franchise site.</p>
+            </div>
+            <div class="step-card animate-in">
+                <div class="step-num">4</div>
+                <h3>You Receive</h3>
+                <p>Every quarter, a curated box of Haitian-grown products arrives at your door. Harvest Day celebrations included.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     THE SPLIT
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="split-section" id="the-split">
+    <div class="container">
+        <h2 class="section-title">Where Your $90 Goes</h2>
+        <p class="section-subtitle">Every dollar is traceable. No overhead mystery.</p>
+
+        <div class="split-container">
+            <div class="split-total">$90.00</div>
+            <div class="split-total-label">per quarter, auto-renewing</div>
+
+            <div class="split-bar-wrap">
+                <div class="split-bar-label">
+                    <span>Youth Wages (70%)</span>
+                    <span class="amount">$63.00</span>
+                </div>
+                <div class="split-bar">
+                    <div class="split-bar-fill youth" data-width="70"></div>
+                </div>
+            </div>
+
+            <div class="split-bar-wrap">
+                <div class="split-bar-label">
+                    <span>Cooperative Fund (15%)</span>
+                    <span class="amount">$13.50</span>
+                </div>
+                <div class="split-bar">
+                    <div class="split-bar-fill coop" data-width="15"></div>
+                </div>
+            </div>
+
+            <div class="split-bar-wrap">
+                <div class="split-bar-label">
+                    <span>Box Fulfillment (15%)</span>
+                    <span class="amount">$13.50</span>
+                </div>
+                <div class="split-bar">
+                    <div class="split-bar-fill box" data-width="15"></div>
+                </div>
+            </div>
+
+            <div class="split-bar-wrap">
+                <div class="split-bar-label">
+                    <span>Your Micro-Equity (5%)</span>
+                    <span class="amount">$4.50</span>
+                </div>
+                <div class="split-bar">
+                    <div class="split-bar-fill equity" data-width="5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SUBSCRIBE FORM
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="form-section" id="subscribe">
+    <div class="container">
+        <h2 class="section-title">Subscribe to Bwat Rekolt</h2>
+        <p class="section-subtitle">Join 975,000 Haitian diaspora members who can transform Haiti from the dinner table.</p>
+
+        <div class="form-card">
+            <div class="form-price">
+                <span class="price">$90</span>
+                <span class="freq"> / quarter &middot; auto-renewing</span>
+            </div>
+
+            <form id="subscribe-form" onsubmit="return handleSubscribe(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sub-name">Full Name</label>
+                        <input type="text" id="sub-name" placeholder="Marie-Claire Joseph" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sub-email">Email</label>
+                        <input type="email" id="sub-email" placeholder="marie@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sub-phone">Phone</label>
+                        <input type="tel" id="sub-phone" placeholder="(786) 555-0101">
+                    </div>
+                    <div class="form-group">
+                        <label for="sub-site">Franchise Site</label>
+                        <select id="sub-site">
+                            <option value="0">SAKALA HQ &mdash; Cit&eacute; Soleil (25 youth)</option>
+                            <option value="1">Sarthe &mdash; Cit&eacute; Soleil (10 youth)</option>
+                            <option value="2">SONJE AYITI &mdash; Limonade (30 youth)</option>
+                            <option value="3">Bois de Lance &mdash; Limonade (10 youth)</option>
+                            <option value="4">Grand Bassin &mdash; Centre (15 youth)</option>
+                            <option value="5">Quartier-Morin &mdash; Nord (20 youth)</option>
+                            <option value="6">Fedanoir &mdash; Milot (10 youth)</option>
+                            <option value="7">Bonamy &mdash; Grande Rivi&egrave;re du Nord (20 youth)</option>
+                            <option value="8">OZONE &mdash; Plaine du Nord (10 youth)</option>
+                            <option value="9">Pestel &mdash; Grand'Anse (10 youth)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group full">
+                    <label for="sub-address">Delivery Address</label>
+                    <input type="text" id="sub-address" placeholder="1247 NW 54th St">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sub-city">City</label>
+                        <input type="text" id="sub-city" placeholder="Miami">
+                    </div>
+                    <div class="form-group">
+                        <label for="sub-state">State</label>
+                        <input type="text" id="sub-state" placeholder="FL" maxlength="2">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sub-zip">ZIP Code</label>
+                        <input type="text" id="sub-zip" placeholder="33142">
+                    </div>
+                    <div class="form-group">
+                        <label for="sub-payment">Payment Method</label>
+                        <select id="sub-payment">
+                            <option value="stripe">Credit/Debit Card (Stripe)</option>
+                            <option value="mannitoks">Mannitoks Wallet</option>
+                            <option value="paypal">PayPal</option>
+                        </select>
+                        <p class="form-note">Payment processing will be connected in the next phase.</p>
+                    </div>
+                </div>
+
+                <div class="form-submit">
+                    <button type="submit" class="cta-btn">Subscribe &mdash; $90/Quarter</button>
+                </div>
+            </form>
+
+            <div id="subscribe-success" style="display:none; text-align:center; padding:32px 0;">
+                <div style="font-size:3rem; margin-bottom:12px;">&#127793;</div>
+                <h3 style="color:var(--green); font-size:1.4rem; margin-bottom:8px;">Welcome to the Cooperative!</h3>
+                <p id="success-message" style="color:var(--gray-600);"></p>
+                <p style="margin-top:16px;"><a href="#dashboard">View your dashboard</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MY DASHBOARD
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="dashboard-section" id="dashboard">
+    <div class="container">
+        <h2 class="section-title">My Dashboard</h2>
+        <p class="section-subtitle">Enter your email to view your subscription and impact.</p>
+
+        <div class="dashboard-login">
+            <input type="email" id="dash-email" placeholder="your@email.com">
+            <button onclick="loadDashboard()">Look Up</button>
+        </div>
+
+        <div id="dashboard-panel" class="dashboard-panel">
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <div class="label">Status</div>
+                    <div class="value" id="dash-status"></div>
+                </div>
+                <div class="dash-card">
+                    <div class="label">Member Since</div>
+                    <div class="value" id="dash-since"></div>
+                </div>
+                <div class="dash-card">
+                    <div class="label">Total Contributed</div>
+                    <div class="value green" id="dash-total"></div>
+                </div>
+                <div class="dash-card">
+                    <div class="label">Quarters Active</div>
+                    <div class="value" id="dash-quarters"></div>
+                </div>
+                <div class="dash-card">
+                    <div class="label">Your Micro-Equity</div>
+                    <div class="value gold" id="dash-equity"></div>
+                </div>
+                <div class="dash-card">
+                    <div class="label">Franchise Site</div>
+                    <div class="value" id="dash-site" style="font-size:1rem;"></div>
+                </div>
+            </div>
+
+            <div class="dash-sponsor" id="dash-sponsor-card">
+                <div class="sponsor-avatar" id="sponsor-avatar">&#127793;</div>
+                <div class="sponsor-info">
+                    <h4 id="sponsor-name"></h4>
+                    <p id="sponsor-detail"></p>
+                    <p id="sponsor-crop"></p>
+                </div>
+            </div>
+
+            <div class="dash-nextbox">
+                <h4>What's In Your Next Box (Q2 2026)</h4>
+                <ul class="product-list" id="dash-products"></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-brand">SAKALA Cooperative</div>
+        <p>Bwat Rekolt is a product of <a href="#">SAKALA</a>, founded by Daniel Tillias.</p>
+        <p style="margin-top:8px;">10 active sites &middot; 160 youth &middot; 7 departments &middot; Not a pilot.</p>
+        <p style="margin-top:16px; font-size:12px; color:rgba(255,255,255,0.4);">
+            Extraction-proof by design. Cooperative-owned from Day 1.
+        </p>
+    </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+// ── Sample data (mirrors franchise_data.py / subscription_manager.py) ──
+
+const SITES = [
+    { id: 0, name: "SAKALA HQ", commune: "Cit\u00e9 Soleil", dept: "Ouest", youth: 25 },
+    { id: 1, name: "Sarthe", commune: "Cit\u00e9 Soleil", dept: "Ouest", youth: 10 },
+    { id: 2, name: "SONJE AYITI", commune: "Limonade", dept: "Nord-Est", youth: 30 },
+    { id: 3, name: "Bois de Lance", commune: "Limonade", dept: "Nord-Est", youth: 10 },
+    { id: 4, name: "Grand Bassin", commune: "Grand Bassin", dept: "Centre", youth: 15 },
+    { id: 5, name: "Quartier-Morin", commune: "Quartier-Morin", dept: "Nord", youth: 20 },
+    { id: 6, name: "Fedanoir", commune: "Milot", dept: "Nord", youth: 10 },
+    { id: 7, name: "Bonamy", commune: "Grande Rivi\u00e8re du Nord", dept: "Nord", youth: 20 },
+    { id: 8, name: "OZONE", commune: "Plaine du Nord", dept: "Nord", youth: 10 },
+    { id: 9, name: "Pestel", commune: "Pestel", dept: "Grand'Anse", youth: 10 },
+];
+
+const YOUTH_NAMES = [
+    "Emmanuel Joseph", "Fabiola Saint-Fleur", "Woodley Thermidor",
+    "Guerline Desrosiers", "Kervens Toussaint", "Natacha Louissaint",
+    "Stanley Proph\u00e8te", "Daphn\u00e9 Clervaux", "Ricardo Jean-Baptiste",
+    "Islande Beauvais", "Mackenson Noël", "Lovelie Augustin",
+    "Frantz Romulus", "Martine Fils-Aim\u00e9", "Darius Pierre",
+    "Widline \u00c9tienne", "Roody Fran\u00e7ois", "Phara Sylvain",
+    "Jude Dimanche", "Soph\u00f4nie Fleuridor"
+];
+
+const CROPS = [
+    "Moringa oleifera", "Cassia (cinnamon)", "Piment bouk (Scotch bonnet)",
+    "Mango (Francique)", "Cacao", "Vetiver", "Caf\u00e9 (Blue Mountain variety)"
+];
+
+const PRODUCTS = [
+    { name: "Moringa Leaf Powder", weight: "200g", origin: "SAKALA HQ, Cit\u00e9 Soleil" },
+    { name: "Moringa Seed Oil", weight: "100ml", origin: "Quartier-Morin, Nord" },
+    { name: "Moringa Tea Blend", weight: "50g", origin: "SONJE AYITI, Limonade" },
+    { name: "Scotch Bonnet Hot Sauce", weight: "150ml", origin: "Bonamy, Grande Rivi\u00e8re du Nord" },
+    { name: "Haitian Cinnamon Sticks", weight: "30g", origin: "Grand Bassin, Centre" },
+    { name: "Raw Cacao Nibs", weight: "150g", origin: "Pestel, Grand'Anse" },
+    { name: "Haitian Coffee (ground)", weight: "250g", origin: "Fedanoir, Milot" },
+];
+
+// ── LocalStorage-backed subscriber store ────────────────────────
+
+function getSubscribers() {
+    return JSON.parse(localStorage.getItem('sakala_subscribers') || '{}');
+}
+
+function saveSubscribers(subs) {
+    localStorage.setItem('sakala_subscribers', JSON.stringify(subs));
+}
+
+// ── Subscribe handler ───────────────────────────────────────────
+
+function handleSubscribe(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('sub-name').value.trim();
+    const email = document.getElementById('sub-email').value.trim().toLowerCase();
+    const phone = document.getElementById('sub-phone').value.trim();
+    const siteId = parseInt(document.getElementById('sub-site').value);
+    const address = document.getElementById('sub-address').value.trim();
+    const city = document.getElementById('sub-city').value.trim();
+    const state = document.getElementById('sub-state').value.trim();
+    const zip = document.getElementById('sub-zip').value.trim();
+    const payment = document.getElementById('sub-payment').value;
+
+    if (!name || !email) return false;
+
+    const subs = getSubscribers();
+    if (subs[email]) {
+        alert('You are already subscribed! Check your dashboard.');
+        return false;
+    }
+
+    // Assign a youth sponsor (deterministic from email hash)
+    const hash = email.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+    const youthIdx = hash % YOUTH_NAMES.length;
+    const cropIdx = hash % CROPS.length;
+    const site = SITES[siteId];
+
+    const subscriber = {
+        name: name,
+        email: email,
+        phone: phone,
+        address: address,
+        city: city,
+        state: state,
+        zip: zip,
+        payment: payment,
+        siteId: siteId,
+        siteName: site.name,
+        siteCommune: site.commune,
+        siteDept: site.dept,
+        youthSponsor: YOUTH_NAMES[youthIdx],
+        youthAge: 16 + (hash % 9),
+        youthCrop: CROPS[cropIdx],
+        startDate: new Date().toISOString().split('T')[0],
+        status: 'active',
+        totalContributed: 90,
+        microEquity: 4.50,
+        quartersActive: 1,
+    };
+
+    subs[email] = subscriber;
+    saveSubscribers(subs);
+
+    // Show success
+    document.getElementById('subscribe-form').style.display = 'none';
+    document.getElementById('subscribe-success').style.display = 'block';
+    document.getElementById('success-message').innerHTML =
+        `<strong>${name}</strong>, you are now a SAKALA cooperative member.<br>` +
+        `Your youth sponsor is <strong>${subscriber.youthSponsor}</strong> at ${site.name}, ${site.commune}.<br>` +
+        `Your first box ships Q2 2026.`;
+
+    // Pre-fill dashboard email
+    document.getElementById('dash-email').value = email;
+
+    return false;
+}
+
+// ── Dashboard handler ───────────────────────────────────────────
+
+function loadDashboard() {
+    const email = document.getElementById('dash-email').value.trim().toLowerCase();
+    if (!email) return;
+
+    const subs = getSubscribers();
+    const sub = subs[email];
+
+    if (!sub) {
+        alert('No subscription found for that email. Subscribe first!');
+        return;
+    }
+
+    const panel = document.getElementById('dashboard-panel');
+    panel.classList.add('visible');
+
+    // Status badge
+    const statusMap = {
+        active: '<span class="badge badge-active">Active</span>',
+        paused: '<span class="badge badge-paused">Paused</span>',
+        cancelled: '<span class="badge badge-cancelled">Cancelled</span>',
+    };
+    document.getElementById('dash-status').innerHTML = statusMap[sub.status] || sub.status;
+    document.getElementById('dash-since').textContent = sub.startDate;
+    document.getElementById('dash-total').textContent = '$' + sub.totalContributed.toFixed(2);
+    document.getElementById('dash-quarters').textContent = sub.quartersActive;
+    document.getElementById('dash-equity').textContent = '$' + sub.microEquity.toFixed(2);
+    document.getElementById('dash-site').textContent = sub.siteName + ' \u2014 ' + sub.siteCommune + ', ' + sub.siteDept;
+
+    // Sponsor
+    document.getElementById('sponsor-name').textContent = sub.youthSponsor;
+    document.getElementById('sponsor-detail').textContent = 'Age ' + sub.youthAge + ' \u00b7 ' + sub.siteName + ', ' + sub.siteDept;
+    document.getElementById('sponsor-crop').textContent = 'Specialty: ' + sub.youthCrop;
+
+    // Next box products (pick 5-7)
+    const productList = document.getElementById('dash-products');
+    productList.innerHTML = '';
+    const shuffled = [...PRODUCTS].sort(() => 0.5 - Math.random());
+    const count = 5 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < Math.min(count, shuffled.length); i++) {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${shuffled[i].name} <small>(${shuffled[i].weight})</small></span>
+                         <span class="origin">${shuffled[i].origin}</span>`;
+        productList.appendChild(li);
+    }
+
+    // Scroll to dashboard
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── Animate split bars on scroll ────────────────────────────────
+
+function animateBars() {
+    const bars = document.querySelectorAll('.split-bar-fill');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                const width = target.getAttribute('data-width');
+                // Scale: max bar = 100% at 70%
+                const scaled = (parseFloat(width) / 70) * 100;
+                target.style.width = scaled + '%';
+                observer.unobserve(target);
+            }
+        });
+    }, { threshold: 0.3 });
+
+    bars.forEach(bar => observer.observe(bar));
+}
+
+// ── Animate step cards on scroll ────────────────────────────────
+
+function animateCards() {
+    const cards = document.querySelectorAll('.animate-in');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => observer.observe(card));
+}
+
+// ── Init ────────────────────────────────────────────────────────
+
+document.addEventListener('DOMContentLoaded', () => {
+    animateBars();
+    animateCards();
+
+    // If URL has #dashboard and email in storage, auto-load
+    if (window.location.hash === '#dashboard') {
+        const subs = getSubscribers();
+        const emails = Object.keys(subs);
+        if (emails.length > 0) {
+            document.getElementById('dash-email').value = emails[0];
+            loadDashboard();
+        }
+    }
+});
+</script>
+
+</body>
+</html>
